@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { BarChart3, Calculator, Home, Info, Menu, X } from "lucide-react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { AboutView } from "./components/AboutView";
 import { DashboardView } from "./components/DashboardView";
 import { InsightsView } from "./components/InsightsView";
@@ -180,6 +181,7 @@ export default function App() {
           </div>
         </footer>
       </div>
+      <SpeedInsights />
     </div>
   );
 }
