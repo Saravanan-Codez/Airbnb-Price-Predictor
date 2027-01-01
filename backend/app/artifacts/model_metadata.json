@@ -1,0 +1,273 @@
+{
+  "model_name": "Airbnb NYC Price Predictor \u2014 Linear Regression",
+  "algorithm": "LinearRegression",
+  "library": "scikit-learn 1.10.0",
+  "target": "price",
+  "trained_at_utc": "2027-01-01T10:38:34.026164+00:00",
+  "historical_data_notice": "Model trained on the historical 2019 New York City Airbnb Open Data snapshot (AB_NYC_2019.csv). Estimates reflect 2019 market patterns, not current live prices.",
+  "dataset": {
+    "name": "New York City Airbnb Open Data (AB_NYC_2019)",
+    "source": "Kaggle (dgomonov/new-york-city-airbnb-open-data)",
+    "raw_rows": 48895,
+    "raw_columns": 16,
+    "cleaned_rows": 48884,
+    "cleaned_columns": 10,
+    "duplicate_rows": 0,
+    "test_size": 0.2,
+    "random_state": 42,
+    "train_rows_before_trim": 39107,
+    "test_rows_before_trim": 9777,
+    "train_rows_after_trim": 36584,
+    "test_rows_after_trim": 9164,
+    "total_rows_after_trim": 45748,
+    "unique_neighbourhoods_raw": 221
+  },
+  "cleaning": {
+    "initial_rows": 48895,
+    "initial_columns": 16,
+    "url_pattern_counts": {
+      "name": 0,
+      "host_name": 0,
+      "neighbourhood_group": 0,
+      "neighbourhood": 0,
+      "room_type": 0
+    },
+    "missing_before_cleaning": {
+      "name": 16,
+      "host_name": 21,
+      "last_review": 10052,
+      "reviews_per_month": 10052
+    },
+    "reviews_per_month_imputed_zero": 10052,
+    "reviews_per_month_missing_with_reviews": 0,
+    "dropped_columns": [
+      "id",
+      "name",
+      "host_id",
+      "host_name",
+      "last_review",
+      "neighbourhood"
+    ],
+    "invalid_price_rows_removed": 11,
+    "remaining_na_rows_removed": 0,
+    "cleaned_rows": 48884,
+    "cleaned_columns": 10,
+    "retained_columns": [
+      "neighbourhood_group",
+      "latitude",
+      "longitude",
+      "room_type",
+      "price",
+      "minimum_nights",
+      "number_of_reviews",
+      "reviews_per_month",
+      "calculated_host_listings_count",
+      "availability_365"
+    ],
+    "missing_after_cleaning": 0
+  },
+  "outlier_treatment": {
+    "strategy": "95th percentile upper-bound trimming (thresholds learned on training split only)",
+    "thresholds": {
+      "percentile": 0.95,
+      "price_upper": 355.6999999999971,
+      "minimum_nights_upper": 30.0
+    },
+    "train": {
+      "rows_before": 39107,
+      "rows_after": 36584,
+      "rows_removed": 2523,
+      "price_outliers_count": 1956,
+      "minimum_nights_outliers_count": 608,
+      "minimum_nights_ge_365_count": 36,
+      "both_outliers_overlap_count": 41
+    },
+    "test": {
+      "rows_before": 9777,
+      "rows_after": 9164,
+      "rows_removed": 613,
+      "price_outliers_count": 485,
+      "minimum_nights_outliers_count": 139,
+      "minimum_nights_ge_365_count": 7,
+      "both_outliers_overlap_count": 11
+    },
+    "total_rows_removed": 3136
+  },
+  "input_features": [
+    "neighbourhood_group",
+    "room_type",
+    "latitude",
+    "longitude",
+    "minimum_nights",
+    "number_of_reviews",
+    "reviews_per_month",
+    "calculated_host_listings_count",
+    "availability_365"
+  ],
+  "categorical_features": [
+    "neighbourhood_group",
+    "room_type"
+  ],
+  "numerical_features": [
+    "latitude",
+    "longitude",
+    "minimum_nights",
+    "number_of_reviews",
+    "reviews_per_month",
+    "calculated_host_listings_count",
+    "availability_365"
+  ],
+  "supported_categories": {
+    "neighbourhood_group": [
+      "Bronx",
+      "Brooklyn",
+      "Manhattan",
+      "Queens",
+      "Staten Island"
+    ],
+    "room_type": [
+      "Entire home/apt",
+      "Private room",
+      "Shared room"
+    ]
+  },
+  "reference_categories_dropped": {
+    "neighbourhood_group": "Bronx",
+    "room_type": "Entire home/apt"
+  },
+  "feature_ranges": {
+    "latitude": {
+      "min": 40.49979,
+      "median": 40.72189,
+      "max": 40.91306
+    },
+    "longitude": {
+      "min": -74.24442,
+      "median": -73.95445,
+      "max": -73.71299
+    },
+    "minimum_nights": {
+      "min": 1.0,
+      "median": 2.0,
+      "max": 30.0
+    },
+    "number_of_reviews": {
+      "min": 0.0,
+      "median": 6.0,
+      "max": 629.0
+    },
+    "reviews_per_month": {
+      "min": 0.0,
+      "median": 0.39,
+      "max": 58.5
+    },
+    "calculated_host_listings_count": {
+      "min": 1.0,
+      "median": 1.0,
+      "max": 327.0
+    },
+    "availability_365": {
+      "min": 0.0,
+      "median": 38.0,
+      "max": 365.0
+    }
+  },
+  "borough_defaults": {
+    "Bronx": {
+      "latitude": 40.84721,
+      "longitude": -73.89134
+    },
+    "Brooklyn": {
+      "latitude": 40.68741,
+      "longitude": -73.95151
+    },
+    "Manhattan": {
+      "latitude": 40.76202,
+      "longitude": -73.97957
+    },
+    "Queens": {
+      "latitude": 40.74483,
+      "longitude": -73.89491
+    },
+    "Staten Island": {
+      "latitude": 40.62084,
+      "longitude": -74.08867
+    }
+  },
+  "encoded_feature_names": [
+    "neighbourhood_group_Brooklyn",
+    "neighbourhood_group_Manhattan",
+    "neighbourhood_group_Queens",
+    "neighbourhood_group_Staten Island",
+    "room_type_Private room",
+    "room_type_Shared room",
+    "latitude",
+    "longitude",
+    "minimum_nights",
+    "number_of_reviews",
+    "reviews_per_month",
+    "calculated_host_listings_count",
+    "availability_365"
+  ],
+  "intercept": -18601.1981,
+  "coefficients": {
+    "neighbourhood_group_Brooklyn": -6.3222,
+    "neighbourhood_group_Manhattan": 25.3146,
+    "neighbourhood_group_Queens": 6.4183,
+    "neighbourhood_group_Staten Island": -81.5234,
+    "room_type_Private room": -80.1063,
+    "room_type_Shared room": -106.2324,
+    "latitude": -68.2063,
+    "longitude": -291.1921,
+    "minimum_nights": -1.0798,
+    "number_of_reviews": -0.0686,
+    "reviews_per_month": -1.0903,
+    "calculated_host_listings_count": 0.1344,
+    "availability_365": 0.076
+  },
+  "metrics": {
+    "r2": 0.4654,
+    "mae": 38.5971,
+    "mse": 2815.3412,
+    "rmse": 53.0598
+  },
+  "residuals": {
+    "mean_residual": 0.4173,
+    "std_residual": 53.0581,
+    "median_residual": -8.2911,
+    "min_residual": -158.077,
+    "max_residual": 281.2128,
+    "negative_prediction_count": 0,
+    "price_tier_breakdown": [
+      {
+        "tier": "$1\u2013$75",
+        "count": 3047,
+        "mae": 26.08,
+        "mean_residual": -21.93,
+        "rmse": 34.65
+      },
+      {
+        "tier": "$76\u2013$150",
+        "count": 3633,
+        "mae": 33.89,
+        "mean_residual": -18.0,
+        "rmse": 41.45
+      },
+      {
+        "tier": "$151\u2013$250",
+        "count": 1913,
+        "mae": 40.71,
+        "mean_residual": 32.85,
+        "rmse": 52.76
+      },
+      {
+        "tier": "$251+",
+        "count": 571,
+        "mae": 128.22,
+        "mean_residual": 128.2,
+        "rmse": 136.08
+      }
+    ]
+  },
+  "artifact_filename": "airbnb_price_pipeline.joblib"
+}

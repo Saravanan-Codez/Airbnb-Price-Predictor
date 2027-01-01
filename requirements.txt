@@ -7,9 +7,19 @@ scipy>=1.18.1,<2.0
 matplotlib>=3.11.2,<4.0
 seaborn>=0.13.2,<1.0
 
-# Machine Learning
+# Machine Learning & Serialization
 scikit-learn>=1.10.0,<2.0
+joblib>=1.4.0,<2.0
 
 # Jupyter & Interactive Development
 jupyter>=1.1.1,<2.0
 ipykernel>=7.4.0,<8.0
+
+# FastAPI Backend
+fastapi>=0.115.0,<1.0
+uvicorn>=0.34.0,<1.0
+pydantic>=2.10.0,<3.0
+
+# Automated Testing
+pytest>=8.0.0,<10.0
+httpx>=0.28.0,<1.0

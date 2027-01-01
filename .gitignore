@@ -80,6 +80,19 @@ models/*.pth
 models/*.onnx
 *.pkl
 *.joblib
+# Track the serialized backend deployment artifact required for Render hosting
+!backend/app/artifacts/*.joblib
+
+# ==========================================
+# Frontend Dependencies, Builds & Secrets
+# ==========================================
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+.env
+.env.local
+.env.*.local
 
 # ==========================================
 # Datasets (Raw & Processed)
