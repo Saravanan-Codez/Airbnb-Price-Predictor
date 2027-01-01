@@ -1,9 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Airbnb Price Predictor — NYC Linear Regression Analytics</title>
+    <meta
+      name="description"
+      content="Interactive analytics dashboard and price estimator for 2019 New York City Airbnb listings, powered by a Scikit-learn Linear Regression pipeline served via FastAPI."
+    />
+    <meta name="theme-color" content="#080d14" />
+    <meta property="og:title" content="Airbnb Price Predictor — NYC Linear Regression Analytics" />
+    <meta
+      property="og:description"
+      content="Explore 48,895 historical NYC Airbnb listings, inspect model diagnostics, and estimate nightly prices with a live Linear Regression model."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,8 +23,18 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("app-theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#f6f7f9] text-[#111827] antialiased">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
