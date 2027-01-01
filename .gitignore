@@ -1,0 +1,96 @@
+# ==========================================
+# Python Cache & Build Artifacts
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==========================================
+# Jupyter Notebook Checkpoints
+# ==========================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# ==========================================
+# IDE & Editor Configuration Files
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# ==========================================
+# OS & Temporary Files
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.temp
+*.bak
+*.log
+tmp/
+temp/
+
+# ==========================================
+# Generated Model Files
+# ==========================================
+models/*.pkl
+models/*.pickle
+models/*.joblib
+models/*.sav
+models/*.h5
+models/*.keras
+models/*.pt
+models/*.pth
+models/*.onnx
+*.pkl
+*.joblib
+
+# ==========================================
+# Datasets (Raw & Processed)
+# ==========================================
+data/raw/*
+data/processed/*
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.xlsx
+*.xls
+*.zip
+*.tar.gz
