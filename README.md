@@ -184,9 +184,9 @@ Open `http://127.0.0.1:5173`. Production build check: `npm run build`.
 
 ---
 
-## Deployment Instructions (All-on-Vercel Single Project)
+## Deployment Instructions (Vercel Services — Single Project)
 
-Both the **React/Vite frontend** and the **FastAPI Python ML backend** deploy together in **one Vercel project** with same-origin `/api/*` routing (no separate backend host or CORS configuration required).
+Both the **React/Vite frontend** (`frontend`) and the **FastAPI Python ML backend** (`app`) are configured as independent [Vercel Services](https://vercel.com/docs/services) inside **one Vercel project**, sharing one domain with same-origin `/api/*` routing.
 
 ### 1. Push to GitHub
 1. Confirm `data/raw/AB_NYC_2019.csv`, `data/processed/*`, `.venv/`, `frontend/node_modules/`, `frontend/dist/`, and `.env` remain excluded by `.gitignore`.
@@ -198,19 +198,20 @@ Both the **React/Vite frontend** and the **FastAPI Python ML backend** deploy to
 ### 2. Import & Deploy on Vercel
 1. Go to the [Vercel Dashboard](https://vercel.com/new) and import your GitHub repository.
 2. **Project Settings:**
-   - **Root Directory:** Leave **blank** (repository root — **do not** set to `frontend`), so Vercel reads `vercel.json`, `api/index.py`, and `pyproject.toml`.
-   - **Framework Preset:** Other (or leave auto-detected; `vercel.json` specifies `buildCommand` and `outputDirectory: frontend/dist`).
-   - **Environment Variables:** None required for same-origin `/api/*` routing!
-     - *(Optional)* `VERCEL_SUPPORT_LARGE_FUNCTIONS=1` if you ever add larger Python libraries beyond Vercel's standard 500 MB Python bundle cap (current lean ML runtime is ~322 MB uncompressed, under 500 MB).
+   - **Root Directory:** Leave **blank** (repository root) so Vercel loads `vercel.json` and builds both services (`app` and `frontend`).
+   - **Environment Variables:** None required for same-origin `/api/*` routing.
+     - *(Optional)* `VERCEL_SUPPORT_LARGE_FUNCTIONS=1` if a future change ever exceeds Vercel's standard 500 MB Python bundle cap (current lean ML runtime is ~322 MB uncompressed).
      - *(Optional)* `VITE_API_BASE_URL` only if hosting the FastAPI backend separately.
-3. Click **Deploy**.
+3. Click **Deploy** (or test locally with `vercel dev`).
 4. Verify the live deployment:
    - Frontend: `https://<your-project>.vercel.app/`
    - Health check: `https://<your-project>.vercel.app/api/health` → `{"status":"ok","model_loaded":true,...}`
    - Metadata: `https://<your-project>.vercel.app/api/model-info`
    - Prediction: Use the **Price Prediction** tab (`POST /api/predict`).
 
-> **How Dependencies Work on Vercel:** `pyproject.toml` defines only the lean runtime packages (`numpy`, `pandas`, `scikit-learn`, `joblib`, `fastapi`, `uvicorn`, `pydantic`) for Python `3.14` (matching `.python-version`), while `vercel.json` excludes `data/`, `notebooks/`, `visualizations/`, `reports/`, `docs/`, `tests/`, `models/`, and `frontend/` from the serverless Python bundle. For local development and notebook execution, install the full stack with `pip install -r requirements.txt`.
+> **Why no service bindings?** `frontend` is a static Vite SPA executed in the browser, and Vercel service bindings only resolve at runtime inside server functions (not during static builds or in browser JS). Because `app` does not call any other internal service, the browser simply calls the public `/api/*` rewrite paths on the same origin.
+
+> **How Dependencies Work on Vercel:** `pyproject.toml` defines only the lean runtime packages (`numpy`, `pandas`, `scikit-learn`, `joblib`, `fastapi`, `uvicorn`, `pydantic`) for Python `3.14` (matching `.python-version`), while the `app` service's `excludeFiles` omits `data/`, `notebooks/`, `visualizations/`, `reports/`, `docs/`, `tests/`, `models/`, and `frontend/` from the Python bundle. For local development and notebook execution, install the full stack with `pip install -r requirements.txt`.
 
 ---
 
