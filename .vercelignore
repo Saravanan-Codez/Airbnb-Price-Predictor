@@ -1,0 +1,14 @@
+# Exclude heavy research, training data, notebooks, and local caches from Vercel uploads
+/data
+/notebooks
+/visualizations
+/reports
+/docs
+/tests
+/models
+/.venv
+__pycache__
+*.pyc
+.pytest_cache
+frontend/node_modules
+frontend/dist

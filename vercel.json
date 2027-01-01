@@ -4,8 +4,7 @@
     "app": {
       "root": ".",
       "framework": "fastapi",
-      "entrypoint": "api.index:app",
-      "excludeFiles": "{data/**,notebooks/**,visualizations/**,reports/**,docs/**,tests/**,models/**,frontend/**}"
+      "entrypoint": "api/index.py"
     },
     "frontend": {
       "root": "frontend",
